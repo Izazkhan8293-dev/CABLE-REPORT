@@ -26,9 +26,20 @@ nav{border-radius:20px 20px 0 0;box-shadow:0 -8px 24px #1e3a8a22;padding-bottom:
 body:after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:url("%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Ctext x='150' y='105' text-anchor='middle' transform='rotate(-28 150 100)' font-family='Arial' font-size='19' font-weight='700' fill='%231e3a8a' fill-opacity='.11'%3EEngr. Izaz Sarbudeen%3C/text%3E%3C/svg%3E");-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 td{border:0;vertical-align:middle}td.b{border:1px solid #9fb0cf}div[data-r]{min-height:26px;padding:4px 3px;line-height:1.3;display:flex;flex-direction:column;justify-content:center;white-space:pre-wrap}
-[data-t]{cursor:pointer;background:#eef4ff;user-select:none}[data-t].on{background:#dcfce7;color:#15803d;font-weight:800}[data-t]:not([data-lab]){font-size:16px;text-align:center!important}</style></head><body>
+[data-t]{cursor:pointer;background:#eef4ff;user-select:none}[data-t].on{background:#dcfce7;color:#15803d;font-weight:800}[data-t]:not([data-lab]){font-size:16px;text-align:center!important}</style><style>.pd{width:100%;border:0;background:#fffdf2;text-align:center;font:inherit;padding:5px 1px;color:inherit}
+nav button{min-width:0}#pdf,#cbtn{grid-row:2}#pdf{grid-column:1/3;background:#b91c1c}main{padding-bottom:160px}
+#calc{position:fixed;inset:0;z-index:9;background:#0008;overflow:auto;padding:12px}#calc[hidden]{display:none}.cbox{background:#fff;color:#142033;border-radius:14px;padding:12px;max-width:560px;margin:auto}
+.cbox label{display:block;font-size:12px;margin-top:8px}.cbox input{width:100%;padding:9px;font-size:16px;border:1px solid #c5cede;border-radius:8px}.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{background:#94a3b8}.tabs button.on{background:#14315c}
+.cbox table{min-width:0;font-size:14px;margin-top:10px}.cbox td{padding:5px;text-align:left}
+#print{position:absolute;left:-9999px;top:0;width:755px}
+.pp{width:755px;height:1070px;overflow:hidden}.pp table{min-width:0;width:100%;font-size:9px}.pp div[data-r]{min-height:17px;padding:1px;background:none!important;line-height:1.15}.pp td.b{border-color:#000}
+@page{size:A4 portrait;margin:0.2in}
+@media print{body{background:#fff;min-height:0;padding:0;margin:0}header,main,nav,#calc{display:none!important}#print{position:static}.pp{break-after:page}.pp:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;animation:none!important}}
+</style><style>#pdf{grid-column:1}#abtn{grid-row:2;grid-column:2}#cbtn{grid-column:3}#arr{position:fixed;inset:0;z-index:9;background:#0008;overflow:auto;padding:10px}#arr[hidden]{display:none}
+.row{display:flex;gap:4px;align-items:center;margin-bottom:6px;font-size:12px}.row span{flex:1}.row input{padding:8px 2px;border:1px solid #c5cede;border-radius:8px;font-size:15px;text-align:center}.row .ps{width:44px}.row .lb{width:76px}.row button{padding:8px}
+@media print{#arr{display:none!important}}</style></head><body>
 <header><b>HV Cable Test Report</b><small><span>69–380 kV XLPE power cables · <strong>Engr. Izaz Sarbudeen</strong></span><span id="c"></span></small><select id="s"></select><div id="bk"><span id="st">Changes save automatically</span><button id="bs">💾 Save backup</button><button id="bo">Open backup</button></div><div id="bar"><i></i></div></header><main id="m"></main>
-<nav><button id="p">‹ Back</button><button id="x">Export to Excel</button><button id="n">Next ›</button></nav>
+<nav><button id="p">‹ Back</button><button id="x">Export to Excel</button><button id="n">Next ›</button><button id="pdf">Export to PDF</button><button id="abtn">Arrange pages</button><button id="cbtn">Calculator</button></nav><div id="arr" hidden></div><div id="calc" hidden></div><div id="print"></div>
 <script>/*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -109,7 +120,7 @@ const rows=s.match(/<row r="\d+"[^>]*?(?:\/>|>[\s\S]*?<\/row>)/g),R={};rows.forE
 const merges=[...s.matchAll(/<mergeCell ref="([A-Z]+)(\d+):([A-Z]+)(\d+)"\/>/g)];
 const seg=[];let at=1;
 const total=S.k.reduce((n,l,i)=>n+(i?l.length:0),0);let pg=0;
-S.k.forEach((l,i)=>l.forEach(o=>{const[a,b]=B[i];if(i&&pg++){seg.push({a:B[0][0],b:B[0][1],i:0,o:{c:1,e:S.k[0][0].e},hdr:pg,dl:at-B[0][0]});at+=B[0][1]-B[0][0]+1}seg.push({a,b,i,o,dl:at-a});at+=b-a+1}));
+ordered().forEach(([i,o])=>{const[a,b]=B[i];if(i&&pg++){seg.push({a:B[0][0],b:B[0][1],i:0,o:{c:1,e:S.k[0][0].e},hdr:pg,dl:at-B[0][0]});at+=B[0][1]-B[0][0]+1}seg.push({a,b,i,o,dl:at-a});at+=b-a+1});
 const end=Math.max(...Object.keys(R).map(Number)),tail=B[B.length-1][1]+1;
 if(end>=tail){seg.push({a:tail,b:end,i:-1,o:{c:0,e:{}},dl:at-tail});at+=end-tail+1}
 const where=r=>{const g=seg.find(g=>r>=g.a&&r<=g.b);return g?r+g.dl:null};
@@ -118,13 +129,13 @@ const out=[],mg=[];
 const C=n=>[...n].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0);
 const isFoot=(g,r)=>g.i>0&&r>=B[g.i][1]-4&&r<B[g.i][1];
 function footer(row,g,r){const k=r-(B[g.i][1]-4),nr=r+g.dl,T={};for(const m of R[48+k].matchAll(/<c r="([A-Z]+)\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g))T[C(m[1])]=m[0];
-const st=n=>((T[n]||'').match(/ s="\d+"/)||[''])[0],cs=cols(),vals=foot(k),at={};cs.forEach((c,j)=>at[C(c[0])]=[c[0],vals[j+1]]);
+const st=n=>((T[n]||'').match(/ s="\d+"/)||[''])[0],cs=cols(),own=k==3&&(g.o.date||S.k[1][0].date),vals=k==3&&g.o.date?foot(k).map((x,j)=>j?g.o.date:x):foot(k),at={};cs.forEach((c,j)=>at[C(c[0])]=[c[0],vals[j+1]]);
 let cells='';for(let n=9;n<=108;n++){const ref=L(n)+nr;
 if(n<19){cells+=(T[n]||`<c r="${ref}"/>`).replace(/r="[A-Z]+\d+"/,`r="${ref}"`);continue}
 const s=st(!S.f.two&&(n==82||n==83)?60:n);
 if(!at[n]){cells+=`<c r="${ref}"${s}/>`;continue}
 const u=ser(at[n][1]),p=`$${at[n][0]}$${48+k}`;
-if(g.i>1)cells+=`<c r="${ref}"${s}${num(u)?'':' t="str"'}><f>IF(${p}="","",${p})</f><v>${xml(u)}</v></c>`;
+if(g.i>1&&!own)cells+=`<c r="${ref}"${s}${num(u)?'':' t="str"'}><f>IF(${p}="","",${p})</f><v>${xml(u)}</v></c>`;
 else if(num(u))cells+=`<c r="${ref}"${s}><v>${u}</v></c>`;
 else cells+=u?`<c r="${ref}"${s} t="inlineStr"><is><t>${xml(u)}</t></is></c>`:`<c r="${ref}"${s}/>`}
 let before='',after='';for(const m of row.matchAll(/<c r="([A-Z]+)\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g)){const n=C(m[1]);if(n<9)before+=m[0];else if(n>108)after+=m[0]}
@@ -147,6 +158,7 @@ const br=seg.filter(g=>g.i>0).slice(0,-1).map(g=>g.b+g.dl);
 s=s.replace(/<rowBreaks[\s\S]*?<\/rowBreaks>/,'').replace('</headerFooter>',`</headerFooter><rowBreaks count="${br.length}" manualBreakCount="${br.length}">${br.map(n=>`<brk id="${n}" max="16383" man="1"/>`).join('')}</rowBreaks>`)
 ;
 s=s.replace(/<headerFooter[\s\S]*?<\/headerFooter>/,'');
+s=s.replace(/<pageMargins[^>]*\/>/,'<pageMargins left="0.2" right="0.2" top="0.2" bottom="0.2" header="0" footer="0"/>').replace(/<pageSetup[^>]*\/>/,'<pageSetup paperSize="9" scale="93" orientation="portrait"/>');
 s=s.replace(/<mergeCells[^>]*>[\s\S]*?<\/mergeCells>/,()=>`<mergeCells count="${mg.length}">${mg.join('')}</mergeCells>`);
 const an=d.match(/<xdr:twoCellAnchor\b[\s\S]*?<\/xdr:twoCellAnchor>/g),A=an.map(x=>[+x.match(/<xdr:row>(\d+)/)[1]+1,x]);
 let nid=Math.max(...[...d.matchAll(/<xdr:cNvPr id="(\d+)"/g)].map(m=>+m[1]));const res=[];
@@ -161,4 +173,55 @@ z.file('xl/worksheets/sheet2.xml',s.replace(/_xlfn\.IFERROR\(/g,'IFERROR('));z.f
 const blob=await z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='Cable_test_report.xlsx';document.body.append(l);l.click();l.remove();
 }catch(e){alert('Export failed: '+e.message)}};
+
+// date on each page
+const card0=card;card=function(i,o,j){const d=card0(i,o,j);if(i){const tr=d.querySelector(`tr[data-n="${B[i][1]-1}"]`);if(tr)[...tr.querySelectorAll('td.b')].slice(1).forEach(td=>{const x=document.createElement('input');x.className='pd';x.value=o.date||S.f.date||'';x.placeholder='dd/mm/yyyy';x.oninput=()=>{o.date=x.value.trim();tr.querySelectorAll('.pd').forEach(y=>{if(y!==x)y.value=x.value});save()};td.replaceChildren(x)})}return d};
+draw();
+// PDF
+function makePDF(){const P=$('print');P.replaceChildren();const total=S.k.reduce((n,l,i)=>n+(i?l.length:0),0);let n=0;
+ordered().forEach(([i,o])=>{if(!i)return;const j=S.k[i].indexOf(o);n++;const p=document.createElement('div');p.className='pp';const inner=document.createElement('div');
+const h=card(0,S.k[0][0],0).querySelector('table'),b=card(i,o,j).querySelector('table');const pn=h.querySelector('[data-r="CR5"]');if(pn)pn.textContent=n+' of '+total;
+b.querySelectorAll('input.pd').forEach(x=>x.replaceWith(document.createTextNode(x.value)));inner.append(h,b);p.append(inner);P.append(p);
+const z=Math.min(1,1060/inner.scrollHeight);inner.style.zoom=z})}
+function toPDF(){makePDF();setTimeout(()=>window.print(),300)}
+// calculators
+const CF={z:['Zero sequence',[['V1','Voltage at 30 A (V)'],['I1','Current at 30 A (A)'],['c1','cos Ø at 30 A'],['V2','Voltage at 60 A (V)'],['I2','Current at 60 A (A)'],['c2','cos Ø at 60 A'],['L','Length (km)'],['F','FAT Z0 (Ω/km)']]],
+p:['Positive sequence',[...['R','Y','B'].flatMap(p=>[30,60].flatMap(a=>[[p+'V'+a,p+' voltage at '+a+' A (V)'],[p+'I'+a,p+' current at '+a+' A (A)'],[p+'c'+a,p+' cos Ø at '+a+' A']])),['L','Length (km)'],['F','FAT Z+ (Ω/km)']]],
+r:['Conductor resistance',[['Rr','Red measured (Ω)'],['Ry','Yellow measured (Ω)'],['Rb','Blue measured (Ω)'],['T','Temperature (°C)'],['K','Material constant (copper 235, aluminium 228)'],['L','Length (km)'],['F','FAT R at 20 °C (Ω/km)']]]};
+let ct='z';const CV={z:{},p:{},r:{K:'235'}};
+function calcOut(){const v=CV[ct],g=k=>v[k]===undefined||v[k]===''?NaN:+v[k],av=a=>a.reduce((x,y)=>x+y,0)/a.length,f=(x,d=5)=>Number.isFinite(x)?x.toFixed(d):'–',err=m=>(m-g('F'))/g('F')*100;let rows=[];
+if(ct=='r'){['r','y','b'].forEach((p,k)=>{const R20=g('R'+p)*(g('K')+20)/(g('K')+g('T')),m=R20/g('L'),n=['Red','Yellow','Blue'][k];rows.push([n+' R at 20 °C (Ω)',f(R20)],[n+' (Ω/km)',f(m)],[n+' error %',f(err(m),2)])})}
+else{let Z,C;if(ct=='z'){Z=3*av([g('V1'),g('V2')])/av([g('I1'),g('I2')]);C=av([g('c1'),g('c2')])}else{const zs=['R','Y','B'].map(p=>av([g(p+'V30'),g(p+'V60')])/av([g(p+'I30'),g(p+'I60')]));Z=av(zs);C=av(['R','Y','B'].map(p=>av([g(p+'c30'),g(p+'c60')])));rows=zs.map((z,k)=>['RYB'[k]+' phase Z (Ω)',f(z,4)])}
+const L=g('L'),S1=Math.sqrt(1-C*C);rows.push(['Z (Ω)',f(Z,4)],['cos Ø',f(C,4)],['R (Ω/km)',f(Z*C/L)],['X (Ω/km)',f(Z*S1/L)],['Z measured (Ω/km)',f(Z/L)],['FAT (Ω/km)',f(g('F'))],['Error %',f(err(Z/L),2)])}
+$('co').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
+function calcDraw(){$('calc').innerHTML=`<div class="cbox"><div class="tabs">${Object.entries(CF).map(([k,c])=>`<button data-c="${k}" class="${k==ct?'on':''}">${c[0]}</button>`).join('')}<button data-c="x">Close</button></div>${CF[ct][1].map(([k,l])=>`<label>${l}<input type="number" step="any" inputmode="decimal" data-ck="${k}" value="${CV[ct][k]??''}"></label>`).join('')}<table id="co"></table><p>Error % = (measured − FAT) ÷ FAT × 100. Minus means lower than FAT.</p></div>`;calcOut()}
+$('calc').addEventListener('input',e=>{CV[ct][e.target.dataset.ck]=e.target.value;calcOut()});
+$('calc').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;if(c=='x'){$('calc').hidden=true;return}ct=c;calcDraw()});
+$('pdf').onclick=toPDF;$('cbtn').onclick=()=>{$('calc').hidden=false;calcDraw()};
+
+// arrange link box pages
+const GR={cb:['Cross bonding test',[11,12,13,14]],cr:['Contact resistance test',[15,16,17]]};
+const TY={11:'S/S end',12:'Cross bonding',13:'Direct',14:'Direct, old cable',15:'Contact type 1',16:'Contact type 2',17:'Contact type 3'};
+let grp='cb';
+function pos(i,o){return o.p??i*1000+S.k[i].indexOf(o)}
+function inGroup(k){return GR[k][1].flatMap(i=>S.k[i].map(o=>[i,o])).sort((a,b)=>pos(...a)-pos(...b))}
+function ordered(){const all=S.k.flatMap((l,i)=>l.map(o=>[i,o]));for(const k in GR){const ids=GR[k][1],at=all.findIndex(x=>ids.includes(x[0]));if(at<0)continue;const g=inGroup(k);all.splice(at,g.length,...g)}return all}
+// the link box number cells of each page
+const LB=H.map(h=>{const x=document.createElement('template');x.innerHTML='<table>'+h+'</table>';const out=[];x.content.querySelectorAll('tr').forEach(tr=>{const d=[...tr.querySelectorAll('div[data-r]')];d.forEach((c,k)=>{const s=c.textContent.trim();if(/^Link Box\s*(#\.?|No\.?)?$/i.test(s)){let n=d[k+1];if(n&&n.textContent.trim()==='#')n=d[k+2];if(n)out.push([n.dataset.r,n.textContent.trim()])}})});return out});
+const lbGet=(i,o)=>{for(const[r,v]of LB[i]){const x=r in o.e?o.e[r]:(o.c?'':v);if(x)return x}return''};
+const lbSet=(i,o,v)=>LB[i].forEach(([r])=>o.e[r]=v);
+function renumber(g){g.forEach(([i,o],k)=>o.p=k);save()}
+function arrDraw(){const g=inGroup(grp);$('arr').innerHTML=`<div class="cbox"><div class="tabs">${Object.entries(GR).map(([k,v])=>`<button data-g="${k}" class="${k==grp?'on':''}">${v[0]}</button>`).join('')}<button data-a="x">Close</button></div>
+<p>Set the order with the arrows, or type the position number. Excel and PDF follow this order.</p>${g.map(([i,o],k)=>`<div class="row"><input class="ps" type="number" data-mv="${k}" value="${k+1}"><span>${TY[i]}</span><input class="lb" data-lb="${k}" placeholder="Link box no." value="${esc(lbGet(i,o))}"><button data-up="${k}">▲</button><button data-dn="${k}">▼</button><button data-rm="${k}" class="del">✕</button></div>`).join('')}
+<div class="tabs">${GR[grp][1].map(i=>`<button data-add="${i}">+ ${TY[i]}</button>`).join('')}<button data-a="sort">Sort by link box number</button></div></div>`}
+function move(k,to){const g=inGroup(grp);to=Math.max(0,Math.min(g.length-1,to));const[x]=g.splice(k,1);g.splice(to,0,x);renumber(g);arrDraw()}
+$('arr').addEventListener('input',e=>{const k=e.target.dataset.lb;if(k===undefined)return;const[i,o]=inGroup(grp)[k];lbSet(i,o,e.target.value.trim());save()});
+$('arr').addEventListener('change',e=>{const k=e.target.dataset.mv;if(k!==undefined&&e.target.value)move(+k,e.target.value-1)});
+$('arr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.g){grp=d.g;arrDraw()}else if(d.a=='x'){$('arr').hidden=true;draw()}
+else if(d.a=='sort'){const n=x=>{const v=lbGet(...x);return v===''?1e9:isNaN(parseFloat(v))?-1:parseFloat(v)};renumber(inGroup(grp).sort((a,b)=>n(a)-n(b)));arrDraw()}
+else if(d.up)move(+d.up,d.up-1);else if(d.dn)move(+d.dn,+d.dn+1);
+else if(d.rm){if(b.textContent=='✕'){b.textContent='Sure?';return}const g=inGroup(grp),[i,o]=g[d.rm];S.k[i].splice(S.k[i].indexOf(o),1);g.splice(d.rm,1);renumber(g);arrDraw()}
+else if(d.add){const g=inGroup(grp),i=+d.add,o={id:++S.u,c:1,e:{}};S.k[i].push(o);g.push([i,o]);renumber(g);arrDraw()}});
+$('abtn').onclick=()=>{grp=S.at>=15&&S.at<=17?'cr':'cb';$('arr').hidden=false;arrDraw()};
 </script></body></html>
